@@ -1,0 +1,11 @@
+# Ignore everything, then list what belongs in the repository, so videos and personal data can't slip in.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/*.py
+!/static/
+!/docs/
+!/demo/
+__pycache__/

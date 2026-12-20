@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="same-origin">
+<title>SwingTrainer</title>
+<link rel="stylesheet" href="/static/style.css?v=7">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">⛳ SwingTrainer</a>
+  <nav>
+    <a href="#/send" data-nav="send" class="only-small">Add</a>
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/sessions" data-nav="sessions">Sessions</a>
+    <a href="#/progress" data-nav="progress">Progress</a>
+    <a href="#/compare" data-nav="compare">Compare</a>
+  </nav>
+  <div class="spacer"></div>
+  <span id="queue" class="pill" hidden></span>
+  <button id="btn-phone" class="ghost pc-only">Connect phone</button>
+  <button data-new-session class="ghost not-small">New session</button>
+  <a class="btn primary not-small" href="#/send">Add videos</a>
+  <button id="btn-settings" class="ghost icon pc-only" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<main id="view"></main>
+
+<div id="drop-overlay" hidden><div>Drop swing videos to import</div></div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <label class="row"><input type="checkbox" id="cfg-lefty"> I'm left-handed</label>
+    <label class="row"><input type="checkbox" id="cfg-keep"> Keep original full-size videos
+      <small>(needed to measure a swing again later; about 18 MB each)</small></label>
+    <p class="muted" id="cfg-storage"></p>
+    <div class="actions"><button class="primary">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="phone">
+  <form method="dialog">
+    <h2>SwingTrainer on your iPhone</h2>
+    <p>Point your phone's camera at this code. You can send videos and see everything that is in this window: swings, skeletons, fixes and drills.</p>
+    <div id="phone-qr"></div>
+    <p class="muted" id="phone-address"></p>
+    <p class="muted" id="phone-where"></p>
+    <p class="muted">Keep this code private: anyone on your network who has it can see and change your library.</p>
+    <div class="actions"><button class="primary">Done</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+<div id="tooltip" role="tooltip" hidden></div>
+<script src="/static/feel.js?v=9"></script>
+<script src="/static/send.js?v=2"></script>
+<script src="/static/app.js?v=5"></script>
+</body>
+</html>

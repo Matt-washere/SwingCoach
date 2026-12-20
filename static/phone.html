@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>SwingTrainer</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; background: #0f1412; color: #e8eeeb; font-size: 17px; line-height: 1.45; padding: calc(24px + env(safe-area-inset-top)) 20px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<h1>SwingTrainer</h1>
+<p id="state" role="status">Connecting to your PC…</p>
+<script>
+/* The QR code opens this page with the key after '#'. Connecting swaps it for a cookie, then opens the app. */
+(async () => {
+  const key = location.hash.slice(1);
+  try {
+    const r = await fetch('/api/phone/check', { headers: key ? { 'X-Phone-Key': key } : {} });
+    if (!r.ok) throw new Error();
+    location.replace('/#/send');
+  } catch {
+    document.getElementById('state').textContent = 'Not connected. Make sure SwingTrainer is open on the PC, click Connect phone there, and scan the code again.';
+  }
+})();
+</script>
+</body>
+</html>

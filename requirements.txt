@@ -1,0 +1,9 @@
+mediapipe==1.5.0
+opencv-python==5.1.0.95
+numpy==2.4.6
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+pywebview==6.2.1
+imageio-ffmpeg==0.8.2
+segno==1.6.6
