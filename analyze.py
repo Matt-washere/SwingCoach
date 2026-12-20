@@ -1,4 +1,4 @@
-"""SwingTrainer prototype: analyze a down-the-line (from behind) golf swing video.
+"""SwingCoach prototype: analyze a down-the-line (from behind) golf swing video.
 
 Usage:
     .venv\\Scripts\\python.exe analyze.py path\\to\\swing.mov [--lefty]

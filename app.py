@@ -1,4 +1,4 @@
-"""SwingTrainer desktop app: starts the local server and opens it in a desktop window.
+"""SwingCoach desktop app: starts the local server and opens it in a desktop window.
 
     .venv\\Scripts\\pythonw.exe app.py            desktop window (server stops when you close it)
     .venv\\Scripts\\python.exe  app.py --server   server only, e.g. for the range (Ctrl+C to stop)
@@ -38,7 +38,7 @@ def main():
         from server import app
         server = uvicorn.Server(uvicorn.Config(app, host=args.host, port=args.port, log_level="warning"))
         if args.server:
-            print(f"SwingTrainer server on {url}  (Ctrl+C to stop)")
+            print(f"SwingCoach server on {url}  (Ctrl+C to stop)")
             server.run()
             return
         threading.Thread(target=server.run, daemon=True).start()
@@ -47,11 +47,11 @@ def main():
                 break
             time.sleep(0.1)
     elif args.server:
-        print(f"SwingTrainer is already running on {url}")
+        print(f"SwingCoach is already running on {url}")
         return
 
     import webview
-    webview.create_window("SwingTrainer", url, width=1440, height=920, min_size=(900, 600))
+    webview.create_window("SwingCoach", url, width=1440, height=920, min_size=(900, 600))
     webview.start()
     if server:
         server.should_exit = True

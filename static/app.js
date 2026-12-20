@@ -1,4 +1,4 @@
-/* SwingTrainer desktop UI: plain JS, no build step. */
+/* SwingCoach desktop UI: plain JS, no build step. */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const view = $('#view');

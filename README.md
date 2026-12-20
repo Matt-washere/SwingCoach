@@ -1,4 +1,4 @@
-# SwingTrainer
+# SwingCoach
 
 A golf swing coach that runs on your own PC. Film your swing from behind with your phone, and it tracks your body, finds the faults, picks your best swing and shows you what to work on. No account and no subscription, and your videos stay on your computer.
 
@@ -63,7 +63,7 @@ To start it without a console window, make a shortcut to `.venv\Scripts\pythonw.
 
 ## Using it from your phone
 
-1. Keep SwingTrainer open on the PC, with the phone on the same Wi-Fi.
+1. Keep SwingCoach open on the PC, with the phone on the same Wi-Fi.
 2. Press **Connect phone** and scan the QR code. The code contains a private key, so don't share it or post a screenshot of it.
 3. If the page doesn't load, allow Python through Windows Firewall on **private** networks.
 
@@ -71,7 +71,7 @@ To reach your PC from the range, a private network such as [Tailscale](https://t
 
 ## Privacy and security
 
-- Your videos and results are stored in the `data` folder: a SQLite database plus a folder per swing. SwingTrainer doesn't upload them anywhere.
+- Your videos and results are stored in the `data` folder: a SQLite database plus a folder per swing. SwingCoach doesn't upload them anywhere.
 - The body tracking uses Google's MediaPipe. It processes video on your PC, but [it sends performance and usage metrics to Google](https://developers.google.com/edge/mediapipe/solutions/privacy).
 - Other devices see nothing without the key. Settings, the QR code and permanent deletion only work on the PC itself.
 - To disconnect every phone, close the app and delete `data/phone_key.txt`.

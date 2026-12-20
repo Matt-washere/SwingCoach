@@ -1,4 +1,4 @@
-"""Local SwingTrainer server: receives swing videos, analyzes them in the background, serves the library."""
+"""Local SwingCoach server: receives swing videos, analyzes them in the background, serves the library."""
 import hashlib
 import hmac
 import os
@@ -133,7 +133,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="SwingTrainer", lifespan=lifespan)
+app = FastAPI(title="SwingCoach", lifespan=lifespan)
 
 
 PHONE_COOKIE = "swingtrainer_phone"
@@ -181,7 +181,7 @@ async def limit_other_devices(request: Request, call_next):
         return await call_next(request)
     if path == "/":
         return RedirectResponse("/phone")
-    return JSONResponse({"detail": "Not allowed. Scan the QR code in SwingTrainer again."}, status_code=403)
+    return JSONResponse({"detail": "Not allowed. Scan the QR code in SwingCoach again."}, status_code=403)
 
 
 # ---------------------------------------------------------------- helpers
